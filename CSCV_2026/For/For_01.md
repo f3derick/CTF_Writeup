@@ -7,7 +7,7 @@
 - Mô tả: Cô gái 17 tuổi tên A bỏ nhà đi. Gia đình báo công an. Bạn được cung cấp ảnh trích xuất từ máy tính của A để tìm vị trí hiện tại. Xác định phòng, khách sạn, tỉnh/thành phố. Flag nằm trong chính ảnh bằng chứng.
 - File: SilentRoom_public.7z (SHA256: 5F8BA81E229CB6E1F90F503D3C2530DACCB27FCC6871053BCBF631B9377D59EA)
 - Flag format: CSCV2026{.*}
-![Silent Room - CSCV 2026 challenge](/CSCV/assets/silentroom.png)
+![Silent Room - CSCV 2026 challenge](/CSCV_2026/assets/silentroom.png)
 
 ## 1: Giải nén và nhận diện artifacts
 

@@ -6,7 +6,7 @@
 - **Trạng thái**: Partially Solved
 - **Flag**: `cscv2026{answer1_answer2_answer3_answer4}` 
 
-![Res Impossibilis challenge](/CSCV/assets/resimpossibilis.png)
+![Res Impossibilis challenge](/CSCV_2026/assets/resimpossibilis.png)
 
 ## 1. Tổng quan
 

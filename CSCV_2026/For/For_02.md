@@ -8,7 +8,7 @@
 - **Thể loại:** Forensics / DFIR / Malware Analysis
 - **Flag format:** `CSCV2026{.*}`
 
-![From Update To Encrypt - Challenge](/CSCV/assets/fromupdatetoencrypt.png)
+![From Update To Encrypt - Challenge](/CSCV_2026/assets/fromupdatetoencrypt.png)
 
 Nhân viên VuVT chạy một chương trình update, sau đó máy tính bị mã hóa. SOC thu thập dữ liệu từ máy gặp sự cố để điều tra nguyên nhân và tìm thông tin cần thiết nhằm khôi phục kết quả cuối cùng.
 
