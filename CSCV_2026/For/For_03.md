@@ -1,4 +1,4 @@
-# Res Impossibilis — CSCV 2026
+# Forensics 3: Res Impossibilis
 
 - **Điểm**: 139
 - **Solves**: 20
@@ -17,7 +17,7 @@ SOC phát hiện hành vi bất thường từ một máy trạm Linux nội b�
 1. Email address của tài khoản chứa malware?
 2. SHA-256 hash của malware binary ban đầu chịu trách nhiệm thu thập file mục tiêu (lowercase)?
 3. Password để mở archive tài liệu bị exfiltrate?
-## 4. MD5 hash string hiển thị trong ảnh chụp bởi surveillance agent (lowercase)?
+4. MD5 hash string hiển thị trong ảnh chụp bởi surveillance agent (lowercase)?
 
 Flag format: `cscv2026{answer1_answer2_answer3_answer4}`
 

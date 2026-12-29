@@ -1,4 +1,4 @@
-# 📝 WRITEUP: Silent Room (CSCV 2026)
+# Forensics 1: Silent Room 
 
 ## 📌 Thông tin challenge
 - Tên: Silent Room
@@ -9,7 +9,7 @@
 - Flag format: CSCV2026{.*}
 ![Silent Room - CSCV 2026 challenge](/CSCV/assets/silentroom.png)
 
-## 🗂️ Bước 1: Giải nén và nhận diện artifacts
+## 1: Giải nén và nhận diện artifacts
 
 ```bash
 7z x SilentRoom_public.7z
@@ -46,7 +46,7 @@ Thông tin quan trọng:
 - Media: fixed disk, 2.0 GiB
 - Filesystem: NTFS (sẽ thấy sau)
 
-## 🗂️ Bước 2: Chuyển E01 → RAW và phân tích phân vùng
+## 2: Chuyển E01 → RAW và phân tích phân vùng
 
 Vì gặp vấn đề permission với /mnt, chuyển thẳng E01 sang RAW:
 
@@ -88,7 +88,7 @@ Windows
 
 → Đây là ổ đĩa Windows, user chính là A.
 
-## 🗂️ Bước 3: Khám phá dữ liệu user A
+## 3: Khám phá dữ liệu user A
 
 ```bash
 ls -la mount/disk/Users/A/
@@ -112,7 +112,7 @@ Users/A/Pictures/Camera Roll/IMG_20260801..13_personal.jpg     ← 13 ảnh
 Users/A/AppData/Local/Microsoft/Windows/Explorer/thumbnail_cache_hint.txt
 ```
 
-## 🗂️ Bước 4: Đọc các file text và nhận diện mồi nhử
+## 4: Đọc các file text và nhận diện mồi nhử
 
 ### 4.1. Hóa đơn booking (MỒI NHỬ)
 
@@ -167,7 +167,7 @@ cat mount/disk/Users/A/AppData/Roaming/ChatApp/Local\ State
 
 → Peer: fi-operator-73, Case: FI-217.
 
-## 🗂️ Bước 5: Giải mã chat log (AES-256-CBC)
+## 5: Giải mã chat log (AES-256-CBC)
 
 ### 5.1. Tìm thuật toán mã hóa trong app.bundle.js
 
@@ -250,7 +250,7 @@ for mid, direction, body in cur.fetchall():
 
 → Tin nhắn 15 chính là công thức tạo key XOR để giải mã ảnh proof cuối.
 
-## 🗂️ Bước 6: Tìm các file bằng chứng đã khôi phục
+## 6: Tìm các file bằng chứng đã khôi phục
 
 Sử dụng photorec để khôi phục file từ ổ đĩa:
 
@@ -290,7 +290,7 @@ Hai file PNG quan trọng:
 ⚠️ Preview ghi chú: "Room is assigned in the active reservation state, not in this preview."
 → Số phòng thật không có trong preview này, phải tìm ở nơi khác.
 
-## 🗂️ Bước 7: Phân tích Chrome cache để tìm file proof
+## 7: Phân tích Chrome cache để tìm file proof
 
 ### 7.1. Đọc SQLite từ Chrome cache (khôi phục được)
 
@@ -344,7 +344,7 @@ note=the cache metadata only identifies the protected object and transform
 
 → File f_000089 là ảnh PNG bị XOR, key được xây dựng từ nội dung chat (theo công thức tin nhắn [15]).
 
-## 🗂️ Bước 8: Xây dựng key XOR và giải mã ảnh
+## 8: Xây dựng key XOR và giải mã ảnh
 
 ### 8.1. Công thức key (từ tin nhắn [15])
 
@@ -426,7 +426,7 @@ Giải thích flag:
 - DaNang = tỉnh/thành phố
 - fm0923812 = case media id (xuất hiện ở cuối ảnh)
 
-## 📚 Tổng kết kỹ thuật sử dụng
+## Tổng kết kỹ thuật sử dụng
 
 | Bước | Kỹ thuật | Công cụ |
 | --- | --- | --- |

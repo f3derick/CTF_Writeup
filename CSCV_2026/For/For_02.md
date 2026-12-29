@@ -1,4 +1,4 @@
-# WRITEUP: From Update To Encrypt (CSCV 2026)
+# Forensics 2: From Update To Encrypt 
 
 ## 📌 Thông tin challenge
 
@@ -12,7 +12,7 @@
 
 Nhân viên VuVT chạy một chương trình update, sau đó máy tính bị mã hóa. SOC thu thập dữ liệu từ máy gặp sự cố để điều tra nguyên nhân và tìm thông tin cần thiết nhằm khôi phục kết quả cuối cùng.
 
-## 🗂️ Bước 1: Giải nén và nhận diện artifacts
+## 1: Giải nén và nhận diện artifacts
 
 ```bash
 7z x VuVT.7z
@@ -28,7 +28,7 @@ Nhân viên VuVT chạy một chương trình update, sau đó máy tính bị m
 
 Các artifact cho phép đối chiếu dữ liệu trên đĩa, tiến trình trong bộ nhớ, nhật ký hệ thống và lưu lượng mạng.
 
-## 🗂️ Bước 2: Phát hiện malware trong Downloads
+## 2: Phát hiện malware trong Downloads
 
 Thư mục đáng chú ý:
 
@@ -65,7 +65,7 @@ SHA256 chung:
 
 Hai file có cùng hash, cho thấy chúng có nội dung giống nhau dù tên khác nhau.
 
-## 🗂️ Bước 3: Static analysis — update.exe
+## 3: Static analysis — update.exe
 
 Các strings và imports đáng chú ý:
 
@@ -91,7 +91,7 @@ BCryptDestroyKey
 
 Những dấu vết này phù hợp với hành vi của một ransomware client: liên lạc với C2, mã hóa dữ liệu và tạo file có đuôi `.enc`. Các API BCrypt hỗ trợ giả thuyết sử dụng AES, nhưng riêng danh sách imports chưa đủ để xác nhận thuật toán, mode hoặc key.
 
-## 🗂️ Bước 4: Sysmon và Memory Forensics
+## 4: Sysmon và Memory Forensics
 
 Tổng số Sysmon events ghi nhận: **3629**.
 
@@ -110,7 +110,7 @@ PID 3164
 
 `updater.exe` chạy khoảng 4 giây; `update.exe` xuất hiện ngay sau đó và chưa có ExitTime trong kết quả cung cấp. Điều này phù hợp với giả thuyết updater là dropper và update là encryptor. Tuy nhiên, hai tiến trình có cùng PPID nên chưa thể kết luận updater trực tiếp tạo tiến trình update.
 
-## 🗂️ Bước 5: Network Forensics
+## 5: Network Forensics
 
 | Source | Destination | Vai trò |
 |---|---|---|
@@ -135,7 +135,7 @@ Response:
 
 Campaign `X7A91C` trùng với tên thư mục update, tạo liên kết giữa artifact trên đĩa và network traffic. Response chỉ chứa thông tin xác nhận, không chứa key giải mã.
 
-## 🗂️ Bước 6: Phân tích file mã hóa
+## 6: Phân tích file mã hóa
 
 Thư mục:
 
@@ -163,7 +163,7 @@ Cấu trúc file được ghi nhận:
 
 File mục tiêu là `flag.jpeg.enc`. Magic header giúp nhận diện định dạng file mã hóa và liên hệ với hostname `1337DAKL`.
 
-## 🗂️ Bước 7: Tìm key và phân tích khả năng decrypt
+## 7: Tìm key và phân tích khả năng decrypt
 
 Quá trình điều tra đã thử các hướng sau:
 
@@ -174,7 +174,7 @@ Quá trình điều tra đã thử các hướng sau:
 
 Hướng điều tra cuối cùng là correlate campaign, process timeline, metadata và network traffic trước khi decrypt.
 
-## 🏁 Bước 8: Flag
+## 8: Flag
 
 ### 🎯 FLAG:
 
@@ -184,7 +184,7 @@ CSCV2026{c0rr3l4t3_b3f0r3_d3crypt}
 
 Ý nghĩa: **Correlate before decrypt** — đối chiếu các nguồn bằng chứng trước khi giải mã.
 
-## 📚 Tổng kết manh mối
+## Tổng kết manh mối
 
 | Manh mối | Giá trị |
 |---|---|
