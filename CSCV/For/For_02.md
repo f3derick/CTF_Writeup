@@ -176,7 +176,7 @@ Hướng điều tra cuối cùng là correlate campaign, process timeline, meta
 
 ## 🏁 Bước 8: Flag
 
-Flag được cung cấp trong kết quả challenge:
+### 🎯 FLAG:
 
 ```text
 CSCV2026{c0rr3l4t3_b3f0r3_d3crypt}

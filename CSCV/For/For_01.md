@@ -411,28 +411,6 @@ xdg-open proof_flag.png
 
 Ảnh proof_flag.png hiển thị:
 ![proof_flag.png](/CSCV/assets/for1_flag.png)
-```text
-LOCATION CONFIRMATION STILL
-
-┌─────────────────────────────┐
-│                             │
-│    401                      │
-│    Hana River Side          │
-│    Da Nang                  │
-│                             │
-└─────────────────────────────┘
-
-Recovered note on room desk
-Victim A located.
-Family notified.
-
-┌──────────────────────────────────────────────────────┐
-│ CSCV2026{F04nd_h3r_4t_401_HanaRiverSide_DaNang_      │
-│ fm0923812}                                           │
-└──────────────────────────────────────────────────────┘
-
-case media id: fm0923812
-```
 
 ### 🎯 FLAG:
 
