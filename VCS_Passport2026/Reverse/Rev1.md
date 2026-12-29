@@ -1,4 +1,4 @@
-# GTA6 PC Setup — VCS Passport 2026
+# GTA6 PC Setup | VCS Passport 2026
 
 | Thông tin | Chi tiết |
 |---|---|
