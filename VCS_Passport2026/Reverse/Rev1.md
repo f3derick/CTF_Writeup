@@ -11,7 +11,7 @@
 
 ## Challenge Description
 
-![GTA 6 - VCS Passport 2026](/VCS/assets/GTA6.png)
+![GTA 6 - VCS Passport 2026](/VCS_Passport2026/assets/GTA6.png)
 
 > A friend ran a malicious GTA6 free setup online that encrypted their system. They've given you the malicious binary and a very important encrypted file, maybe it's not over for them yet. Help them recover their precious file.
 

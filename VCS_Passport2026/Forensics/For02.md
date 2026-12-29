@@ -1,6 +1,6 @@
 # For02 — Egress Windows | VCS Passport 2026
 
-![For02 — Egress Windows](/VCS/assets/For02.png)
+![For02 — Egress Windows](/VCS_Passport2026/assets/For02.png)
 
 | Thông tin | Giá trị |
 |---|---|
